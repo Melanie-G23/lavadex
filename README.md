@@ -4,7 +4,7 @@ Aplicación web para la gestión de una lavandería.
 Práctica Experimental, Unidad I: estándares del W3C.
 
 ## Integrantes
-- Steven Diaz
+- Steven Díaz
 - Jamileth Gamarra
 - Thais Herrera
 
