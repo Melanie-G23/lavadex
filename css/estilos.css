@@ -13,7 +13,7 @@
 *::after {
   box-sizing: border-box;
 }
-/* Base */
+
 body {
   margin: 0;
   font-family: 'Poppins', system-ui, sans-serif;
@@ -902,4 +902,13 @@ summary:focus-visible {
 nav a:focus-visible,
 nav button:focus-visible {
   outline-color: var(--blanco);
+}
+
+/* Fase 3: tarjetas de la API */
+.api {
+  text-align: center;
+}
+
+.api .card {
+  overflow-wrap: anywhere;
 }
