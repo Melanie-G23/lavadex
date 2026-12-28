@@ -146,7 +146,7 @@ const VISTAS = {
     const u = yo();
     const mios = db.pedidos.filter((p) => p.cliente === u.id).reverse(); // solo los suyos
     const camino = mios.filter((p) => p.estado < ENTREGADO), antes = mios.filter((p) => p.estado === ENTREGADO);
-    return `<div class="top"><div><h2>Hola, ${esc(u.nombre)}</h2><p>Tienes ${mios.length} pedido${mios.length === 1 ? '' : 's'}.</p></div><a class="btn" href="hacer-pedido.html">+ Hacer pedido</a></div>
+    return `<div class="top"><div><h1>Hola, ${esc(u.nombre)}</h1><p>Tienes ${mios.length} pedido${mios.length === 1 ? '' : 's'}.</p></div><a class="btn" href="hacer-pedido.html">+ Hacer pedido</a></div>
       ${mios.length ? '<input id="mis-buscar" class="buscador" type="search" placeholder="Buscar por código, servicio, estado o fecha" aria-label="Buscar en mis pedidos"><p id="sin-resultados" class="box" hidden>Ningún pedido coincide.</p>' : ''}
       ${camino.map((p) => pedidoCliente(p, true)).join('') || `<div class="box">${mios.length ? 'No tienes pedidos en camino.' : 'Todavía no hay pedidos.'}</div>`}
       ${antes.length ? '<h3 class="sub">Pedidos anteriores</h3>' + antes.map((p) => pedidoCliente(p, true)).join('') : ''}
@@ -159,50 +159,50 @@ const VISTAS = {
       lista('Estado', 'estado', ruta(p).map((i) => [i, ESTADOS[i]]), p.estado) + campo('Fecha de entrega', 'entrega', p.entrega, `type="date" min="${p.ingreso}" required`) + (p.estado >= LISTO ? camposEntrega(p) : '') + campo('Total ($)', 'total', (p.total / 100).toFixed(2), 'type="number" min="0" step="0.01" required') + lista('Pago', 'pago', PAGOS, p.pagado ? 'si' : 'no') + area('Observaciones', 'obs', p.obs) + campo('Motivo si cambia la fecha (lo verá el cliente)', 'motivo', p.motivo, 'maxlength="120"'),
       'Guardar', '<a class="btn claro" href="pedidos.html">Cancelar</a>')}<p><button type="button" class="btn red" data-accion="eliminar-pedido" data-id="${p.id}">Eliminar pedido</button></p></section>` : '';
     const nuevos = db.pedidos.filter((x) => x.porConfirmar).length;
-    return `<div class="top"><h2>Pedidos</h2><a class="btn" href="nuevo-pedido.html">+ Nuevo pedido</a></div>${tarjetasEstado()}${nuevos ? `<p class="mensaje">Pedidos en línea por confirmar: ${nuevos}</p>` : ''}
+    return `<div class="top"><h1>Pedidos</h1><a class="btn" href="nuevo-pedido.html">+ Nuevo pedido</a></div>${tarjetasEstado()}${nuevos ? `<p class="mensaje">Pedidos en línea por confirmar: ${nuevos}</p>` : ''}
       <input id="filtro" placeholder="Buscar por cliente, cédula o código" aria-label="Buscar"><br><br><div class="${p ? 'lado' : ''}"><div id="lista">${listaPedidos('')}</div>${editor}</div>`;
   },
 
-  'nuevo-pedido': () => `<h2>Nuevo pedido</h2><div class="lado mitades">${catalogo()}
+  'nuevo-pedido': () => `<h1>Nuevo pedido</h1><div class="lado mitades">${catalogo()}
     <div class="box"><h2>Canasta</h2><ul class="prendas" id="canasta"></ul><p class="total">Total <b id="total"></b></p>${formulario('pedido',
       `<label for="registrado">Cliente ya registrado (opcional)</label><select id="registrado"><option value="">Cliente nuevo</option>${db.clientes.map((c) => `<option value="${c.id}">${esc(c.nombre)}, ${esc(c.cedula || c.telefono)}${c.usuario ? ' (con cuenta)' : ''}</option>`).join('')}</select>` +
       campo('Cliente', 'nombre', '', 'maxlength="100" required') + campo('Cédula', 'cedula', '', 'inputmode="numeric" maxlength="10" required') + campo('Teléfono', 'telefono', '', 'inputmode="numeric" required') + campo('Fecha de entrega', 'entrega', '', `type="date" min="${hoy()}" required`) + lista('Pago', 'pago', PAGOS, 'no') + area('Observaciones', 'obs'), 'Guardar pedido')}</div></div>`,
 
 
-  'hacer-pedido': () => `<h2>Hacer pedido</h2><div class="lado mitades">${catalogo()}
+  'hacer-pedido': () => `<h1>Hacer pedido</h1><div class="lado mitades">${catalogo()}
     <div class="box"><h2>Canasta</h2><ul class="prendas" id="canasta"></ul><p class="total">Total <b id="total"></b></p>${formulario('pedido-web',
       campo('¿Para cuándo lo necesitas?', 'entrega', '', `type="date" min="${diaMas(1)}" required`) + area('Observaciones', 'obs'), 'Enviar pedido')}<p class="ayuda">El local confirma el pedido cuando entregas tu ropa. Se paga en el local.</p></div></div>`,
 
   'pedido-guardado': () => {
     const p = buscar(db.pedidos, url.get('id'));
     if (!p) return acceso('Pedido no encontrado', '<a class="btn" href="pedidos.html">Ver pedidos</a>');
-    return `<section class="box acceso guardado"><img class="big" src="img/guardado.png" alt=""><h2>Pedido guardado</h2><p>Entrega este código al cliente:</p><p class="codigo">${codigo(p.id)}</p>${renglones(p)}<p class="total">Total <b>${dinero(p.total)}</b></p><a class="btn" href="pedidos.html">Ver pedidos</a> <a class="btn claro" href="nuevo-pedido.html">Registrar otro</a></section>`;
+    return `<section class="box acceso guardado"><img class="big" src="img/guardado.png" alt=""><h1>Pedido guardado</h1><p>Entrega este código al cliente:</p><p class="codigo">${codigo(p.id)}</p>${renglones(p)}<p class="total">Total <b>${dinero(p.total)}</b></p><a class="btn" href="pedidos.html">Ver pedidos</a> <a class="btn claro" href="nuevo-pedido.html">Registrar otro</a></section>`;
   },
 
   clientes: () => {
     const c = buscar(db.clientes, url.get('editar'));
-    return `<h2>Clientes</h2><div class="lado"><div><div class="filtros"><input id="cli-buscar" type="search" placeholder="Buscar por nombre, cédula o teléfono" aria-label="Buscar cliente"><select id="cli-tipo" aria-label="Mostrar"><option value="">Todos</option><option value="web">Registrados en la web</option><option value="local">Sin cuenta</option></select></div><div id="cli-lista">${listaClientes('', '')}</div></div>
+    return `<h1>Clientes</h1><div class="lado"><div><div class="filtros"><input id="cli-buscar" type="search" placeholder="Buscar por nombre, cédula o teléfono" aria-label="Buscar cliente"><select id="cli-tipo" aria-label="Mostrar"><option value="">Todos</option><option value="web">Registrados en la web</option><option value="local">Sin cuenta</option></select></div><div id="cli-lista">${listaClientes('', '')}</div></div>
       <section class="box"><h2>${c ? 'Editar cliente' : 'Nuevo cliente'}</h2>${formulario('cliente', campo('Nombre', 'nombre', c?.nombre, 'maxlength="100" required') + campo('Cédula', 'cedula', c?.cedula, 'inputmode="numeric" maxlength="10" required') + campo('Teléfono', 'telefono', c?.telefono, 'inputmode="numeric" required'), 'Guardar', c ? '<a class="btn claro" href="clientes.html">Cancelar</a>' : '')}
       ${c ? `<button type="button" class="btn red" data-accion="eliminar-cliente" data-id="${c.id}">Eliminar cliente</button>` : ''}</section></div>`;
   },
 
   servicios: () => {
     const s = buscar(db.servicios, url.get('editar'));
-    return `<h2>Servicios y precios</h2><div class="lado">${tabla(['Ícono', 'Nombre', 'Categoría', 'Precio', ''], db.servicios.map((x) => [`<img class="mini-ico" src="${x.icono || LOGO}" alt="">`, esc(x.nombre), CATEGORIAS[x.cat], dinero(x.precio), `<a class="btn claro" href="servicios.html?editar=${x.id}">Editar</a>`]), 'Todavía no hay servicios.')}
+    return `<h1>Servicios y precios</h1><div class="lado">${tabla(['Ícono', 'Nombre', 'Categoría', 'Precio', ''], db.servicios.map((x) => [`<img class="mini-ico" src="${x.icono || LOGO}" alt="">`, esc(x.nombre), CATEGORIAS[x.cat], dinero(x.precio), `<a class="btn claro" href="servicios.html?editar=${x.id}">Editar</a>`]), 'Todavía no hay servicios.')}
       <section class="box"><h2>${s ? 'Editar servicio' : 'Nuevo servicio'}</h2>${s ? `<img class="big" src="${s.icono || LOGO}" alt="Ícono actual">` : ''}${formulario('servicio', campo('Nombre', 'nombre', s?.nombre, 'maxlength="60" required') + lista('Categoría', 'cat', CATEGORIAS.map((n, i) => [i, n]), s?.cat) + campo('Precio por prenda ($)', 'precio', s ? (s.precio / 100).toFixed(2) : '', 'type="number" min="0" step="0.01" required') + campo('Ícono (PNG, opcional)', 'icono', '', 'type="file" accept="image/png"'), 'Guardar', s ? '<a class="btn claro" href="servicios.html">Cancelar</a>' : '')}
       ${s ? `<button type="button" class="btn red" data-accion="eliminar-servicio" data-id="${s.id}">Eliminar servicio</button>` : ''}</section></div>`;
   },
 
   personal: () => {
     const u = buscar(db.personal, url.get('editar'));
-    return `<h2>Personal</h2><div class="lado">${tabla(['Nombre', 'Usuario', 'Rol', ''], db.personal.map((x) => [esc(x.nombre), esc(x.usuario), x.rol === 'administrador' ? 'Administrador' : 'Empleado', `<a class="btn claro" href="personal.html?editar=${x.id}">Editar</a>`]), '')}
+    return `<h1>Personal</h1><div class="lado">${tabla(['Nombre', 'Usuario', 'Rol', ''], db.personal.map((x) => [esc(x.nombre), esc(x.usuario), x.rol === 'administrador' ? 'Administrador' : 'Empleado', `<a class="btn claro" href="personal.html?editar=${x.id}">Editar</a>`]), '')}
       <section class="box"><h2>${u ? 'Editar cuenta' : 'Nueva cuenta'}</h2>${formulario('cuenta', campo('Nombre', 'nombre', u?.nombre) + campo('Usuario', 'usuario', u?.usuario) + campo(u ? 'Contraseña nueva (opcional)' : 'Contraseña', 'clave', '', `type="password" minlength="6" ${u ? '' : 'required'}`) + lista('Rol', 'rol', [['empleado', 'Empleado'], ['administrador', 'Administrador']], u?.rol), 'Guardar', u ? '<a class="btn claro" href="personal.html">Cancelar</a>' : '')}</section></div>`;
   },
 
   reportes: () => {
     const suma = (l) => l.reduce((a, p) => a + p.total, 0), firmes = enLocal();
     const dineros = [['Cobrado', suma(firmes.filter((p) => p.pagado)), 4], ['Por cobrar', suma(firmes.filter((p) => !p.pagado)), 1], ['Total en pedidos', suma(firmes), 0]];
-    return `<div class="top"><div><h2>Reportes</h2><p>Ingresos y estado de los pedidos</p></div></div><h3 class="sub">Ingresos</h3><div class="stats">${dineros.map(([t, v, c]) => `<div class="st e${c}"><div><b>${dinero(v)}</b>${t}</div></div>`).join('')}</div><h3 class="sub">Pedidos por estado</h3>${tarjetasEstado('col')}`;
+    return `<div class="top"><div><h1>Reportes</h1><p>Ingresos y estado de los pedidos</p></div></div><h3 class="sub">Ingresos</h3><div class="stats">${dineros.map(([t, v, c]) => `<div class="st e${c}"><div><b>${dinero(v)}</b>${t}</div></div>`).join('')}</div><h3 class="sub">Pedidos por estado</h3>${tarjetasEstado('col')}`;
   },
 };
 
@@ -237,7 +237,7 @@ function menu() {
   const item = (archivo, texto, icono) => `<li><a href="${archivo}.html" class="${archivo === vista ? 'on' : ''}"><img class="ni" src="img/icono-${icono}.webp" alt="">${texto}</a></li>`;
   document.body.dataset.pagina = u ? 'interna' : 'publica';
   if (!u) {
-    $('#marco').innerHTML = `<header class="barra"><div class="marca"><img src="${LOGO}" alt="" width="48"><span>LAVADEX</span></div><nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#servicios">Servicios</a></li><li><a href="index.html#consulta">Consultar pedido</a></li><li><a href="ingresar.html">Mi cuenta</a></li><li><a href="registro.html">Crea tu cuenta</a></li></ul></nav></header>`;
+    $('#marco').innerHTML = `<header class="barra"><div class="marca"><img src="${LOGO}" alt="" width="48"><span>LAVADEX</span></div><nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#servicios">Servicios</a></li><li><a href="index.html#consulta">Consultar pedido</a></li><li><a href="ingresar.html">Mi cuenta</a></li>${vista === 'ingresar' ? '' : '<li><a href="registro.html">Crea tu cuenta</a></li>'}</ul></nav></header>`;
     return;
   }
   let items = u.rol === 'cliente' ? item('mi-cuenta', 'Mis pedidos', 'pedidos') + item('hacer-pedido', 'Hacer pedido', 'procesos') + '<li><a href="mi-cuenta.html#datos"><img class="ni" src="img/icono-clientes.webp" alt="">Mis datos</a></li>'
