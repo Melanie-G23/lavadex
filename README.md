@@ -8,7 +8,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-[🌐 Ver en GitHub Pages](https://melanie-g23.github.io/lavadex/) · [🐍 Ver en PythonAnywhere](https://melanieg23.pythonanywhere.com) · [📄 Leer el informe](docs/Informe_LAVADEX_W3C.pdf)
+[🌐 Ver en GitHub Pages](https://melanie-g23.github.io/lavadex/) · [🐍 Ver en PythonAnywhere](https://melanieg23.pythonanywhere.com) · [📄 Leer el informe](docs/informe/Informe_LAVADEX.pdf)
 
 </div>
 
