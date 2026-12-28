@@ -1,3 +1,4 @@
+// LAVADEX: datos guardados en el navegador (localStorage)
 const CLAVE = 'lavadex-guia';
 const ESTADOS = ['Recibido', 'Lavado', 'Secado', 'Planchado', 'Listo', 'Entregado'];
 const LISTO = 4, ENTREGADO = 5;
@@ -5,9 +6,10 @@ const ARTE = ['recibido.webp', 'lavado.webp', 'secado.webp', 'planchado.png', 'l
 const CATEGORIAS = ['Ropa diaria', 'Prendas especiales', 'Hogar'];
 const LOGO = 'img/percha.webp';
 
-const hoy = () => new Date().toLocaleDateString('en-CA'); 
+const hoy = () => new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD, hora local
 const diaMas = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
 
+// Las contraseñas se guardan cifradas (SHA-256 con sal)
 async function cifrar(clave, sal = crypto.randomUUID()) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sal + ':' + clave));
   return sal + ':' + [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -21,6 +23,7 @@ async function datosIniciales() {
     ['Zapatos deportivos', 1, 400, 'zapatos'], ['Cobija', 2, 400, 'cobija'], ['Edredón', 2, 600, 'edredon'],
     ['Juego de sábanas', 2, 300, 'sabanas'],
   ].map(([nombre, cat, precio, ico], i) => ({ id: i + 1, nombre, cat, precio, icono: `img/${ico}.png` }));
+  // Los precios y totales se guardan en centavos para que las sumas sean exactas
   return {
     version: 2,
     servicios: serv,
