@@ -147,7 +147,7 @@ const VISTAS = {
     const mios = db.pedidos.filter((p) => p.cliente === u.id).reverse(); // solo los suyos
     const camino = mios.filter((p) => p.estado < ENTREGADO), antes = mios.filter((p) => p.estado === ENTREGADO);
     return `<div class="top"><div><h1>Hola, ${esc(u.nombre)}</h1><p>Tienes ${mios.length} pedido${mios.length === 1 ? '' : 's'}.</p></div><a class="btn" href="hacer-pedido.html">+ Hacer pedido</a></div>
-      ${mios.length ? '<input id="mis-buscar" class="buscador" type="search" placeholder="Buscar por código, servicio, estado o fecha" aria-label="Buscar en mis pedidos"><p id="sin-resultados" class="box" hidden>Ningún pedido coincide.</p>' : ''}
+      ${mios.length ? '<label for="mis-buscar" class="oculto">Buscar en mis pedidos</label><input id="mis-buscar" class="buscador" type="search" placeholder="Buscar por código, servicio, estado o fecha"><p id="sin-resultados" class="box" hidden>Ningún pedido coincide.</p>' : ''}
       ${camino.map((p) => pedidoCliente(p, true)).join('') || `<div class="box">${mios.length ? 'No tienes pedidos en camino.' : 'Todavía no hay pedidos.'}</div>`}
       ${antes.length ? '<h3 class="sub">Pedidos anteriores</h3>' + antes.map((p) => pedidoCliente(p, true)).join('') : ''}
       <section class="box datos-mios" id="datos"><h2>Mis datos</h2>${formulario('mis-datos', campo('Nombre', 'nombre', u.nombre) + campo('Cédula', 'cedula', u.cedula, 'inputmode="numeric" maxlength="10" required') + campo('Teléfono', 'telefono', u.telefono) + campo('Contraseña nueva (opcional)', 'clave', '', 'type="password" minlength="6"'), 'Guardar')}</section>`;
@@ -160,7 +160,7 @@ const VISTAS = {
       'Guardar', '<a class="btn claro" href="pedidos.html">Cancelar</a>')}<p><button type="button" class="btn red" data-accion="eliminar-pedido" data-id="${p.id}">Eliminar pedido</button></p></section>` : '';
     const nuevos = db.pedidos.filter((x) => x.porConfirmar).length;
     return `<div class="top"><h1>Pedidos</h1><a class="btn" href="nuevo-pedido.html">+ Nuevo pedido</a></div>${tarjetasEstado()}${nuevos ? `<p class="mensaje">Pedidos en línea por confirmar: ${nuevos}</p>` : ''}
-      <input id="filtro" placeholder="Buscar por cliente, cédula o código" aria-label="Buscar"><br><br><div class="${p ? 'lado' : ''}"><div id="lista">${listaPedidos('')}</div>${editor}</div>`;
+      <label for="filtro" class="oculto">Buscar pedido</label><input id="filtro" placeholder="Buscar por cliente, cédula o código"><br><br><div class="${p ? 'lado' : ''}"><div id="lista">${listaPedidos('')}</div>${editor}</div>`;
   },
 
   'nuevo-pedido': () => `<h1>Nuevo pedido</h1><div class="lado mitades">${catalogo()}
@@ -181,7 +181,7 @@ const VISTAS = {
 
   clientes: () => {
     const c = buscar(db.clientes, url.get('editar'));
-    return `<h1>Clientes</h1><div class="lado"><div><div class="filtros"><input id="cli-buscar" type="search" placeholder="Buscar por nombre, cédula o teléfono" aria-label="Buscar cliente"><select id="cli-tipo" aria-label="Mostrar"><option value="">Todos</option><option value="web">Registrados en la web</option><option value="local">Sin cuenta</option></select></div><div id="cli-lista">${listaClientes('', '')}</div></div>
+    return `<h1>Clientes</h1><div class="lado"><div><div class="filtros"><label for="cli-buscar" class="oculto">Buscar cliente</label><input id="cli-buscar" type="search" placeholder="Buscar por nombre, cédula o teléfono"><label for="cli-tipo" class="oculto">Mostrar</label><select id="cli-tipo"><option value="">Todos</option><option value="web">Registrados en la web</option><option value="local">Sin cuenta</option></select></div><div id="cli-lista">${listaClientes('', '')}</div></div>
       <section class="box"><h2>${c ? 'Editar cliente' : 'Nuevo cliente'}</h2>${formulario('cliente', campo('Nombre', 'nombre', c?.nombre, 'maxlength="100" required') + campo('Cédula', 'cedula', c?.cedula, 'inputmode="numeric" maxlength="10" required') + campo('Teléfono', 'telefono', c?.telefono, 'inputmode="numeric" required'), 'Guardar', c ? '<a class="btn claro" href="clientes.html">Cancelar</a>' : '')}
       ${c ? `<button type="button" class="btn red" data-accion="eliminar-cliente" data-id="${c.id}">Eliminar cliente</button>` : ''}</section></div>`;
   },
@@ -206,7 +206,7 @@ const VISTAS = {
   },
 };
 
-const catalogo = () => `<section><input id="buscar" placeholder="Buscar servicio" aria-label="Buscar servicio">
+const catalogo = () => `<section><label for="buscar" class="oculto">Buscar servicio</label><input id="buscar" placeholder="Buscar servicio">
     <div class="cards">${db.servicios.map((s) => tarjeta(s, `<button type="button" class="btn" data-accion="agregar" data-id="${s.id}">Agregar</button>`)).join('') || '<p>No hay servicios.</p>'}</div></section>`;
 
 function listaClientes(q, tipo) {
@@ -253,7 +253,7 @@ const canasta = new Map();
 const totalCanasta = () => [...canasta].reduce((a, [id, n]) => a + buscar(db.servicios, id).precio * n, 0);
 function pintarCanasta() {
   if (!$('#canasta')) return;
-  const boton = (texto, id, n, nombre) => `<button type="button" class="mini" data-accion="cantidad" data-id="${id}" data-n="${n}" aria-label="${nombre}">${texto}</button>`;
+  const boton = (texto, id, n, nombre) => `<button type="button" class="mini" data-accion="cantidad" data-id="${id}" data-n="${n}"${texto === nombre ? '' : ` aria-label="${nombre}"`}>${texto}</button>`;
   $('#canasta').innerHTML = [...canasta].map(([id, n]) => {
     const s = buscar(db.servicios, id);
     return `<li><span>${esc(s.nombre)}</span><span class="cantidad">${boton('−', id, n - 1, 'Disminuir')}<b>${n}</b>${boton('+', id, n + 1, 'Aumentar')}${boton('Quitar', id, 0, 'Quitar')}</span><b>${dinero(s.precio * n)}</b></li>`;
